@@ -7,6 +7,7 @@ plugins {
   alias(libs.plugins.roborazzi)
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
+    alias(libs.plugins.kotlin.android)
 }
 
 android {
@@ -46,7 +47,7 @@ android {
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       signingConfig = signingConfigs.getByName("release")
     }
-    debug { signingConfig = signingConfigs.getByName("debugConfig") }
+      debug { }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
@@ -55,8 +56,17 @@ android {
   buildFeatures {
     compose = true
     buildConfig = true
+    viewBinding = true
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
+  dependenciesInfo {
+    includeInApk = true
+    includeInBundle = true
+  }
+  buildToolsVersion = "35.0.1"
+    kotlinOptions {
+        jvmTarget = "11"
+    }
 }
 
 // Configure the Secrets Gradle Plugin to use .env and .env.example files
@@ -114,7 +124,8 @@ dependencies {
   implementation(libs.okhttp)
   // implementation(libs.play.services.location)
   implementation(libs.retrofit)
-  testImplementation(libs.androidx.compose.ui.test.junit4)
+    implementation(libs.core.ktx)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
   testImplementation(libs.androidx.junit)
   testImplementation(libs.junit)
@@ -132,4 +143,10 @@ dependencies {
   debugImplementation(libs.androidx.compose.ui.tooling)
   "ksp"(libs.androidx.room.compiler)
   "ksp"(libs.moshi.kotlin.codegen)
+}
+configurations.all {
+  resolutionStrategy {
+    force("androidx.core:core-ktx:1.15.0")
+    force("androidx.core:core:1.15.0")
+  }
 }
